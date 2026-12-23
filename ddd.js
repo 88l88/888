@@ -1,3 +1,22 @@
+function getLotto(count = 30, myIdx = 115200, myIdxDate = '2026-08-18') {
+    var basePos = ddd.findIndex(row => row[0] === myIdxDate);
+
+    return ddd.slice(0, count).map((row, i) => {
+    return {
+      日期: row[0],
+      順球: row[1].slice().sort((a, b) => a - b),
+      落球: row[1],
+      期次: basePos !== -1 ? myIdx + (basePos - i) : null
+    };
+  });
+}
+/*
+var myList = getLotto(30);
+for (var i = 0; i < myList.length; i++) {
+  var myItem = myList[i];
+  console.log(myItem.期次, myItem.日期, myItem.順球, myItem.落球);
+}
+*/
 var ddd=[
 ['2026-12-22',['22','06','36','07','38']],
 ['2026-12-21',['23','20','26','24','19']],
