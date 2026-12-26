@@ -6072,3 +6072,12 @@ for (var i = 0; i < myList.length; i++) {
   console.log(myItem.期次, myItem.日期, myItem.順球, myItem.落球);
 }
 */
+function getIdx(targetDate = '2026-12-24', myIdx = 115200, myIdxDate = '2026-08-18') {
+  if (typeof ddd === 'undefined' || !Array.isArray(ddd)) return null;
+
+  const basePos = ddd.findIndex(row => row[0] === myIdxDate);
+  const targetPos = ddd.findIndex(row => row[0] === targetDate);
+  if (basePos === -1 || targetPos === -1) return null;
+
+  return myIdx + (basePos - targetPos);
+}
